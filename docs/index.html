@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Character-Awaiting Small Transformer: a small English base model with no identity, built to be cast into a role through fine-tuning.">
+  <title>CAST</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Roboto-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="modulepreload" href="vendor/wllama/index.min.js">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <span id="brand" class="brand invisible">
+      <img src="assets/img/logo.svg" alt="" width="24" height="24">
+      <span>CAST</span>
+    </span>
+    <div class="actions">
+      <button type="button" id="model" class="action" aria-controls="menu" aria-expanded="false">
+        <span id="model-label">Models</span>
+        <span class="icon icon-chevron" aria-hidden="true"></span>
+      </button>
+      <button type="button" id="settings-toggle" class="action" aria-controls="settings" aria-expanded="false">
+        <span class="icon icon-settings" aria-hidden="true"></span>
+        <span>Settings</span>
+      </button>
+      <button type="button" id="new-chat" class="action" disabled>
+        <span class="icon icon-new-chat" aria-hidden="true"></span>
+        <span>New chat</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-anchor">
+    <div id="menu" class="box menu" aria-label="Models" hidden>
+      <ul class="models"></ul>
+    </div>
+  </div>
+
+  <div id="bar" class="headline" role="progressbar" aria-label="Model loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-hidden="true">
+    <div></div>
+  </div>
+
+  <main id="scroller">
+    <div class="column">
+      <section id="welcome" class="welcome">
+        <img src="assets/img/logo.svg" alt="" width="64" height="64">
+        <h1>CAST</h1>
+        <p id="about" class="about"></p>
+      </section>
+      <div id="chat" class="chat" role="log" aria-label="Conversation"></div>
+    </div>
+  </main>
+
+  <div class="dock column">
+    <div id="error" class="error" role="alert" hidden>
+      <p id="error-text"></p>
+      <button type="button" id="retry" class="action" hidden>
+        <span class="icon icon-reset" aria-hidden="true"></span>
+        <span>Try again</span>
+      </button>
+    </div>
+
+    <div class="compose-area">
+      <div id="drawer" class="drawer" inert>
+        <div>
+          <section id="settings" class="box settings" aria-label="Generation settings">
+            <div class="setting">
+              <label for="temperature">Temperature</label>
+              <input type="range" id="temperature" autocomplete="off" min="0" max="2" step="0.05" value="0.4">
+              <output id="temperature-value" for="temperature">0.40</output>
+            </div>
+            <div class="setting">
+              <label for="repeat-penalty">Repetition penalty</label>
+              <input type="range" id="repeat-penalty" autocomplete="off" min="1" max="2" step="0.05" value="1.1">
+              <output id="repeat-penalty-value" for="repeat-penalty">1.10</output>
+            </div>
+            <div class="setting">
+              <label for="seed">Seed</label>
+              <input type="number" id="seed" autocomplete="off" class="seed" min="0" max="4294967294" step="1" inputmode="numeric">
+            </div>
+            <p class="hint">The same seed, settings and messages replay a chat.</p>
+            <button type="button" id="reset-settings" class="action">
+              <span class="icon icon-reset" aria-hidden="true"></span>
+              <span>Reset to defaults</span>
+            </button>
+          </section>
+        </div>
+      </div>
+
+      <form id="composer" class="box composer muted">
+        <div class="field">
+          <textarea id="input" rows="1" placeholder="Message CAST" aria-label="Message CAST" aria-describedby="status" disabled></textarea>
+          <p id="status" class="status">Looking for the models…</p>
+        </div>
+        <button type="submit" id="send" class="icon-button" aria-label="Send message" title="Send" disabled>
+          <span class="icon icon-send" aria-hidden="true"></span>
+        </button>
+        <button type="button" id="stop" class="icon-button" aria-label="Stop generating" title="Stop (Esc)" hidden>
+          <span class="icon icon-stop" aria-hidden="true"></span>
+        </button>
+      </form>
+    </div>
+
+    <p class="note sentences"><span>CAST will hallucinate.</span> <span>Any resemblance to facts is purely coincidental.</span></p>
+  </div>
+
+  <footer class="footer">
+    <nav aria-label="Links">
+      <a class="icon-link" href="/" aria-label="Website" title="Website">
+        <span class="icon icon-website" aria-hidden="true"></span>
+      </a>
+      <a class="icon-link" href="https://github.com/antoniopelusi/cast" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository">
+        <span class="icon icon-github" aria-hidden="true"></span>
+      </a>
+      <a class="icon-link" href="https://huggingface.co/antoniopelusi/cast" target="_blank" rel="noopener noreferrer" aria-label="Model on Hugging Face" title="Model on Hugging Face">
+        <span class="icon icon-huggingface" aria-hidden="true"></span>
+      </a>
+      <a class="icon-link" href="https://huggingface.co/datasets/antoniopelusi/cast-dataset" target="_blank" rel="noopener noreferrer" aria-label="Dataset on Hugging Face" title="Dataset on Hugging Face">
+        <span class="icon icon-dataset" aria-hidden="true"></span>
+      </a>
+    </nav>
+    <p class="copyright">Antonio Pelusi ©</p>
+  </footer>
+</body>
+</html>
