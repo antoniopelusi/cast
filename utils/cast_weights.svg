@@ -1,0 +1,501 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2220" height="2720" viewBox="0 0 2220 2720" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a929b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="60.0" y="56.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="30" font-weight="700" fill="#1f2328" text-anchor="start" >CAST: weight structure</text>
+<text x="60.0" y="88.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="400" fill="#57606a" text-anchor="start" >d_model=768  ·  layers=14  ·  heads=12 × head_dim 64  ·  ffn=3072  ·  vocab=8192  ·  context=1472  ·  105,426,432 parameters</text>
+<text x="60.0" y="114.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#57606a" text-anchor="start" >Pre-LayerNorm decoder, RoPE (no learned positions), GELU feed-forward, no biases in Linear layers, tied input/output embedding.</text>
+<rect x="60" y="136" width="22" height="16" rx="3" fill="#e8f0fb" stroke="#3b82d4" stroke-width="1.4"/>
+<text x="90.0" y="149.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >embedding / lm_head</text>
+<rect x="272" y="136" width="22" height="16" rx="3" fill="#f1ecfb" stroke="#7c5cd8" stroke-width="1.4"/>
+<text x="302.0" y="149.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >LayerNorm</text>
+<rect x="404" y="136" width="22" height="16" rx="3" fill="#fde8e8" stroke="#d14343" stroke-width="1.4"/>
+<text x="434.0" y="149.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >Q</text>
+<rect x="472" y="136" width="22" height="16" rx="3" fill="#fff3dc" stroke="#c98a12" stroke-width="1.4"/>
+<text x="502.0" y="149.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >K</text>
+<rect x="540" y="136" width="22" height="16" rx="3" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.4"/>
+<text x="570.0" y="149.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >V</text>
+<rect x="608" y="136" width="22" height="16" rx="3" fill="#fde8f3" stroke="#c2418a" stroke-width="1.4"/>
+<text x="638.0" y="149.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >attn.qkv / attn.proj</text>
+<rect x="828" y="136" width="22" height="16" rx="3" fill="#e0f4f4" stroke="#1c9a9a" stroke-width="1.4"/>
+<text x="858.0" y="149.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >feed-forward</text>
+<rect x="984" y="136" width="22" height="16" rx="3" fill="#ffffff" stroke="#8a929b" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1014.0" y="149.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >no parameters</text>
+<rect x="960.0" y="190.0" width="300.0" height="56.0" rx="8" fill="#f7f8fa" stroke="#8a929b" stroke-width="1.6"/>
+<text x="1110.0" y="214.9" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >input token ids</text>
+<text x="1110.0" y="233.7" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >[B, T]   T ≤ 1472</text>
+<line x1="1110.0" y1="246.0" x2="1110.0" y2="282.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="890.0" y="282.0" width="440.0" height="92.0" rx="8" fill="#e8f0fb" stroke="#3b82d4" stroke-width="1.6"/>
+<text x="1110.0" y="308.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >tok_emb  (nn.Embedding)</text>
+<text x="1110.0" y="325.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >tok_emb.weight</text>
+<text x="1110.0" y="343.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >[8192, 768]  = padded vocab × d_model</text>
+<text x="1110.0" y="360.1" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" >6,291,456 params</text>
+<line x1="1110.0" y1="374.0" x2="1110.0" y2="416.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1122.0" y="399.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#57606a" text-anchor="start" >[B, T, 768]</text>
+<text x="80.0" y="448.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="20" font-weight="700" fill="#1f2328" text-anchor="start" >blocks.i   for i = 0 … 13   (×14: identical shapes, independent weights, 7,080,960 params each)</text>
+<line x1="1110.0" y1="462.0" x2="1110.0" y2="490.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1122.0" y="484.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#57606a" text-anchor="start" >x_i  [B, T, 768]</text>
+<circle cx="1110" cy="470" r="3.5" fill="#8a929b"/>
+<rect x="890.0" y="490.0" width="440.0" height="80.0" rx="8" fill="#f1ecfb" stroke="#7c5cd8" stroke-width="1.6"/>
+<text x="1110.0" y="510.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >ln1  (LayerNorm)</text>
+<text x="1110.0" y="527.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >blocks.i.ln1.weight, blocks.i.ln1.bias</text>
+<text x="1110.0" y="545.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >2 × [768]</text>
+<text x="1110.0" y="562.1" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" >1,536 params</text>
+<line x1="1110.0" y1="570.0" x2="1110.0" y2="606.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1122.0" y="592.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#57606a" text-anchor="start" >[B, T, 768]</text>
+<rect x="155.0" y="606.0" width="1910.0" height="96.0" rx="8" fill="#fde8f3" stroke="#c2418a" stroke-width="1.6"/>
+<text x="1110.0" y="634.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >attn.qkv  (Linear, no bias): one fused matrix, split into Q | K | V and then into heads</text>
+<text x="1110.0" y="651.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >blocks.i.attn.qkv.weight</text>
+<text x="1110.0" y="669.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >[2304, 768]  = 3·d_model × d_model</text>
+<text x="1110.0" y="686.1" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" >rows 0:768 → Q    ·    rows 768:1536 → K    ·    rows 1536:2304 → V    ·    head h = rows h·64 : (h+1)·64 within each of the Q, K, V thirds    ·    1,769,472 params</text>
+<line x1="230.0" y1="702.0" x2="230.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="155.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="230.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 0</text>
+<rect x="163.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="230.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 0</text>
+<text x="230.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 0:64</text>
+<text x="230.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="230.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="163.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="230.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 0</text>
+<text x="230.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 768:832</text>
+<text x="230.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="230.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="163.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="230.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 0</text>
+<text x="230.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1536:1600</text>
+<text x="230.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="230.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="163.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="230.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="163.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="230.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="230.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="163.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="230.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_0</text>
+<text x="230.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="230.0" y1="1190.0" x2="230.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="390.0" y1="702.0" x2="390.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="315.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="390.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 1</text>
+<rect x="323.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="390.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 1</text>
+<text x="390.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 64:128</text>
+<text x="390.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="390.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="323.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="390.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 1</text>
+<text x="390.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 832:896</text>
+<text x="390.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="390.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="323.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="390.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 1</text>
+<text x="390.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1600:1664</text>
+<text x="390.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="390.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="323.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="390.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="323.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="390.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="390.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="323.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="390.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_1</text>
+<text x="390.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="390.0" y1="1190.0" x2="390.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="550.0" y1="702.0" x2="550.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="475.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="550.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 2</text>
+<rect x="483.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="550.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 2</text>
+<text x="550.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 128:192</text>
+<text x="550.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="550.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="483.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="550.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 2</text>
+<text x="550.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 896:960</text>
+<text x="550.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="550.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="483.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="550.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 2</text>
+<text x="550.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1664:1728</text>
+<text x="550.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="550.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="483.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="550.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="483.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="550.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="550.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="483.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="550.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_2</text>
+<text x="550.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="550.0" y1="1190.0" x2="550.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="710.0" y1="702.0" x2="710.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="635.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="710.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 3</text>
+<rect x="643.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="710.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 3</text>
+<text x="710.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 192:256</text>
+<text x="710.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="710.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="643.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="710.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 3</text>
+<text x="710.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 960:1024</text>
+<text x="710.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="710.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="643.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="710.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 3</text>
+<text x="710.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1728:1792</text>
+<text x="710.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="710.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="643.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="710.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="643.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="710.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="710.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="643.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="710.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_3</text>
+<text x="710.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="710.0" y1="1190.0" x2="710.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="870.0" y1="702.0" x2="870.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="795.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="870.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 4</text>
+<rect x="803.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="870.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 4</text>
+<text x="870.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 256:320</text>
+<text x="870.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="870.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="803.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="870.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 4</text>
+<text x="870.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1024:1088</text>
+<text x="870.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="870.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="803.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="870.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 4</text>
+<text x="870.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1792:1856</text>
+<text x="870.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="870.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="803.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="870.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="803.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="870.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="870.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="803.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="870.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_4</text>
+<text x="870.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="870.0" y1="1190.0" x2="870.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="1030.0" y1="702.0" x2="1030.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="955.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="1030.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 5</text>
+<rect x="963.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="1030.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 5</text>
+<text x="1030.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 320:384</text>
+<text x="1030.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1030.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="963.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="1030.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 5</text>
+<text x="1030.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1088:1152</text>
+<text x="1030.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1030.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="963.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="1030.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 5</text>
+<text x="1030.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1856:1920</text>
+<text x="1030.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1030.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="963.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1030.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="963.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1030.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="1030.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="963.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1030.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_5</text>
+<text x="1030.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="1030.0" y1="1190.0" x2="1030.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="1190.0" y1="702.0" x2="1190.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1115.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="1190.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 6</text>
+<rect x="1123.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="1190.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 6</text>
+<text x="1190.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 384:448</text>
+<text x="1190.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1190.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1123.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="1190.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 6</text>
+<text x="1190.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1152:1216</text>
+<text x="1190.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1190.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1123.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="1190.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 6</text>
+<text x="1190.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1920:1984</text>
+<text x="1190.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1190.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1123.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1190.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="1123.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1190.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="1190.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="1123.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1190.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_6</text>
+<text x="1190.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="1190.0" y1="1190.0" x2="1190.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="1350.0" y1="702.0" x2="1350.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1275.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="1350.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 7</text>
+<rect x="1283.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="1350.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 7</text>
+<text x="1350.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 448:512</text>
+<text x="1350.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1350.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1283.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="1350.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 7</text>
+<text x="1350.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1216:1280</text>
+<text x="1350.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1350.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1283.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="1350.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 7</text>
+<text x="1350.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1984:2048</text>
+<text x="1350.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1350.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1283.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1350.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="1283.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1350.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="1350.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="1283.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1350.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_7</text>
+<text x="1350.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="1350.0" y1="1190.0" x2="1350.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="1510.0" y1="702.0" x2="1510.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1435.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="1510.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 8</text>
+<rect x="1443.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="1510.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 8</text>
+<text x="1510.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 512:576</text>
+<text x="1510.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1510.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1443.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="1510.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 8</text>
+<text x="1510.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1280:1344</text>
+<text x="1510.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1510.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1443.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="1510.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 8</text>
+<text x="1510.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 2048:2112</text>
+<text x="1510.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1510.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1443.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1510.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="1443.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1510.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="1510.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="1443.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1510.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_8</text>
+<text x="1510.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="1510.0" y1="1190.0" x2="1510.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="1670.0" y1="702.0" x2="1670.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1595.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="1670.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 9</text>
+<rect x="1603.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="1670.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 9</text>
+<text x="1670.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 576:640</text>
+<text x="1670.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1670.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1603.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="1670.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 9</text>
+<text x="1670.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1344:1408</text>
+<text x="1670.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1670.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1603.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="1670.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 9</text>
+<text x="1670.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 2112:2176</text>
+<text x="1670.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1670.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1603.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1670.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="1603.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1670.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="1670.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="1603.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1670.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_9</text>
+<text x="1670.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="1670.0" y1="1190.0" x2="1670.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="1830.0" y1="702.0" x2="1830.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1755.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="1830.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 10</text>
+<rect x="1763.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="1830.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 10</text>
+<text x="1830.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 640:704</text>
+<text x="1830.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1830.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1763.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="1830.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 10</text>
+<text x="1830.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1408:1472</text>
+<text x="1830.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1830.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1763.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="1830.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 10</text>
+<text x="1830.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 2176:2240</text>
+<text x="1830.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1830.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1763.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1830.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="1763.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1830.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="1830.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="1763.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1830.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_10</text>
+<text x="1830.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="1830.0" y1="1190.0" x2="1830.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="1990.0" y1="702.0" x2="1990.0" y2="736.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1915.0" y="736" width="150" height="454" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.2"/>
+<text x="1990.0" y="758.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" >head 11</text>
+<rect x="1923.0" y="770.0" width="134.0" height="82.0" rx="8" fill="#fde8e8" stroke="#d14343" stroke-width="1.6"/>
+<text x="1990.0" y="793.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >Q · head 11</text>
+<text x="1990.0" y="809.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 704:768</text>
+<text x="1990.0" y="825.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1990.0" y="839.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1923.0" y="860.0" width="134.0" height="82.0" rx="8" fill="#fff3dc" stroke="#c98a12" stroke-width="1.6"/>
+<text x="1990.0" y="883.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >K · head 11</text>
+<text x="1990.0" y="899.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 1472:1536</text>
+<text x="1990.0" y="915.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1990.0" y="929.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1923.0" y="950.0" width="134.0" height="82.0" rx="8" fill="#e3f5e8" stroke="#2e9d54" stroke-width="1.6"/>
+<text x="1990.0" y="973.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle" >V · head 11</text>
+<text x="1990.0" y="989.8" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >rows 2240:2304</text>
+<text x="1990.0" y="1005.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >[64, 768]</text>
+<text x="1990.0" y="1019.5" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="10" font-weight="400" fill="#57606a" text-anchor="middle" >49,152 params</text>
+<rect x="1923.0" y="1040.0" width="134.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1990.0" y="1061.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >RoPE(q, k)</text>
+<rect x="1923.0" y="1082.0" width="134.0" height="58.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1990.0" y="1109.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >SDPA, causal</text>
+<text x="1990.0" y="1122.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >softmax(qkᵀ/√64)·v</text>
+<rect x="1923.0" y="1148.0" width="134.0" height="48.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1990.0" y="1170.1" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#1f2328" text-anchor="middle" >out_11</text>
+<text x="1990.0" y="1183.3" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="9" font-weight="400" fill="#57606a" text-anchor="middle" >[B, T, 64]</text>
+<line x1="1990.0" y1="1190.0" x2="1990.0" y2="1224.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="155.0" y="1224.0" width="1910.0" height="52.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1110.0" y="1255.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >concat heads  →  [B, T, 12 × 64 = 768]</text>
+<line x1="1110.0" y1="1276.0" x2="1110.0" y2="1312.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="890.0" y="1312.0" width="440.0" height="80.0" rx="8" fill="#fde8f3" stroke="#c2418a" stroke-width="1.6"/>
+<text x="1110.0" y="1332.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >attn.proj  (Linear, no bias)</text>
+<text x="1110.0" y="1349.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >blocks.i.attn.proj.weight</text>
+<text x="1110.0" y="1367.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >[768, 768]</text>
+<text x="1110.0" y="1384.1" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" >589,824 params</text>
+<line x1="1110.0" y1="1392.0" x2="1110.0" y2="1430.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="1110.0" cy="1446.0" r="16" fill="#fff" stroke="#1f2328" stroke-width="1.6"/>
+<path d="M1102.0,1446.0H1118.0M1110.0,1438.0V1454.0" stroke="#1f2328" stroke-width="1.8"/>
+<path d="M1110,470 H90 V1446 H1094" fill="none" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="82.0" y="958.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" transform="rotate(-90 82 958.0)">residual (identity skip)</text>
+<line x1="1110.0" y1="1462.0" x2="1110.0" y2="1498.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1122.0" y="1488.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#57606a" text-anchor="start" >x'_i  [B, T, 768]</text>
+<circle cx="1110" cy="1476" r="3.5" fill="#8a929b"/>
+<rect x="890.0" y="1498.0" width="440.0" height="80.0" rx="8" fill="#f1ecfb" stroke="#7c5cd8" stroke-width="1.6"/>
+<text x="1110.0" y="1518.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >ln2  (LayerNorm)</text>
+<text x="1110.0" y="1535.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >blocks.i.ln2.weight, blocks.i.ln2.bias</text>
+<text x="1110.0" y="1553.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >2 × [768]</text>
+<text x="1110.0" y="1570.1" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" >1,536 params</text>
+<line x1="1110.0" y1="1578.0" x2="1110.0" y2="1614.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1122.0" y="1600.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#57606a" text-anchor="start" >[B, T, 768]</text>
+<rect x="890.0" y="1614.0" width="440.0" height="80.0" rx="8" fill="#e0f4f4" stroke="#1c9a9a" stroke-width="1.6"/>
+<text x="1110.0" y="1634.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >ff_in  (Linear, no bias)</text>
+<text x="1110.0" y="1651.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >blocks.i.ff_in.weight</text>
+<text x="1110.0" y="1669.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >[3072, 768]  = 4·d_model × d_model</text>
+<text x="1110.0" y="1686.1" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" >2,359,296 params</text>
+<line x1="1110.0" y1="1694.0" x2="1110.0" y2="1728.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1122.0" y="1715.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#57606a" text-anchor="start" >[B, T, 3072]</text>
+<rect x="1010.0" y="1728.0" width="200.0" height="34.0" rx="8" fill="#ffffff" stroke="#8a929b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1110.0" y="1750.2" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >GELU</text>
+<line x1="1110.0" y1="1762.0" x2="1110.0" y2="1796.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1122.0" y="1783.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#57606a" text-anchor="start" >[B, T, 3072]</text>
+<rect x="890.0" y="1796.0" width="440.0" height="80.0" rx="8" fill="#e0f4f4" stroke="#1c9a9a" stroke-width="1.6"/>
+<text x="1110.0" y="1816.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >ff_out  (Linear, no bias)</text>
+<text x="1110.0" y="1833.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >blocks.i.ff_out.weight</text>
+<text x="1110.0" y="1851.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >[768, 3072]  = d_model × 4·d_model</text>
+<text x="1110.0" y="1868.1" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" >2,359,296 params</text>
+<line x1="1110.0" y1="1876.0" x2="1110.0" y2="1914.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="1110.0" cy="1930.0" r="16" fill="#fff" stroke="#1f2328" stroke-width="1.6"/>
+<path d="M1102.0,1930.0H1118.0M1110.0,1922.0V1938.0" stroke="#1f2328" stroke-width="1.8"/>
+<path d="M1110,1476 H90 V1930 H1094" fill="none" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="82.0" y="1703.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" transform="rotate(-90 82 1703.0)">residual (identity skip)</text>
+<rect x="40" y="416" width="2100" height="1560" rx="16" fill="none" stroke="#9aa3ad" stroke-width="2" stroke-dasharray="10 6"/>
+<line x1="1110.0" y1="1976.0" x2="1110.0" y2="2020.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1122.0" y="2006.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#57606a" text-anchor="start" >x_14  [B, T, 768]   (output of block 13)</text>
+<rect x="890.0" y="2020.0" width="440.0" height="80.0" rx="8" fill="#f1ecfb" stroke="#7c5cd8" stroke-width="1.6"/>
+<text x="1110.0" y="2040.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >ln_f  (final LayerNorm)</text>
+<text x="1110.0" y="2057.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >ln_f.weight, ln_f.bias</text>
+<text x="1110.0" y="2075.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >2 × [768]</text>
+<text x="1110.0" y="2092.1" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" >1,536 params</text>
+<line x1="1110.0" y1="2100.0" x2="1110.0" y2="2138.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1122.0" y="2123.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#57606a" text-anchor="start" >[B, T, 768]</text>
+<rect x="890.0" y="2138.0" width="440.0" height="92.0" rx="8" fill="#e8f0fb" stroke="#3b82d4" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1110.0" y="2164.8" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >lm_head  (tied with tok_emb)</text>
+<text x="1110.0" y="2181.4" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >F.linear(h, tok_emb.weight)</text>
+<text x="1110.0" y="2199.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >[8192, 768]  (same tensor as tok_emb.weight)</text>
+<text x="1110.0" y="2216.1" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="12" font-weight="400" fill="#57606a" text-anchor="middle" >0 extra params (shared)</text>
+<path d="M1330,2184 H2202 V328 H1330" fill="none" stroke="#3b82d4" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<text x="2194.0" y="1256.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#3b82d4" text-anchor="middle" transform="rotate(-90 2194 1256.0)">weight tying: one shared tensor</text>
+<line x1="1110.0" y1="2230.0" x2="1110.0" y2="2268.0" stroke="#8a929b" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="960.0" y="2268.0" width="300.0" height="56.0" rx="8" fill="#f7f8fa" stroke="#8a929b" stroke-width="1.6"/>
+<text x="1110.0" y="2292.9" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle" >logits</text>
+<text x="1110.0" y="2311.7" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="middle" >[B, T, 8192]</text>
+<text x="60.0" y="2384.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="22" font-weight="700" fill="#1f2328" text-anchor="start" >Where the parameters are</text>
+<line x1="60" y1="2400" x2="1120" y2="2400" stroke="#1f2328" stroke-width="1.5"/>
+<text x="60.0" y="2419.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#57606a" text-anchor="start" >Part</text>
+<text x="470.0" y="2419.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#57606a" text-anchor="end" >How many</text>
+<text x="740.0" y="2419.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#57606a" text-anchor="end" >Parameters (each)</text>
+<text x="930.0" y="2419.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#57606a" text-anchor="end" >Parameters (total)</text>
+<text x="1120.0" y="2419.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="600" fill="#57606a" text-anchor="end" >% of the model</text>
+<line x1="60" y1="2428" x2="1120" y2="2428" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="2447.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >1. Token embedding tok_emb</text>
+<text x="470.0" y="2447.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >1</text>
+<text x="740.0" y="2447.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >6,291,456</text>
+<text x="930.0" y="2447.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >6,291,456</text>
+<text x="1120.0" y="2447.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >5.968%</text>
+<line x1="60" y1="2456" x2="1120" y2="2456" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="2475.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >2. Block</text>
+<text x="470.0" y="2475.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >14</text>
+<text x="740.0" y="2475.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >7,080,960</text>
+<text x="930.0" y="2475.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >99,133,440</text>
+<text x="1120.0" y="2475.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >94.031%</text>
+<line x1="60" y1="2484" x2="1120" y2="2484" stroke="#e5e7eb" stroke-width="1"/>
+<text x="84.0" y="2503.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >2.1 LayerNorm ln1</text>
+<text x="470.0" y="2503.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >14</text>
+<text x="740.0" y="2503.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >1,536</text>
+<text x="930.0" y="2503.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >21,504</text>
+<text x="1120.0" y="2503.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >0.020%</text>
+<line x1="60" y1="2512" x2="1120" y2="2512" stroke="#e5e7eb" stroke-width="1"/>
+<text x="84.0" y="2531.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >2.2 Attention</text>
+<text x="470.0" y="2531.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >14</text>
+<text x="740.0" y="2531.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >2,359,296</text>
+<text x="930.0" y="2531.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >33,030,144</text>
+<text x="1120.0" y="2531.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >31.330%</text>
+<line x1="60" y1="2540" x2="1120" y2="2540" stroke="#e5e7eb" stroke-width="1"/>
+<text x="84.0" y="2559.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >2.3 LayerNorm ln2</text>
+<text x="470.0" y="2559.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >14</text>
+<text x="740.0" y="2559.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >1,536</text>
+<text x="930.0" y="2559.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >21,504</text>
+<text x="1120.0" y="2559.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >0.020%</text>
+<line x1="60" y1="2568" x2="1120" y2="2568" stroke="#e5e7eb" stroke-width="1"/>
+<text x="84.0" y="2587.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >2.4 Feed-forward</text>
+<text x="470.0" y="2587.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >14</text>
+<text x="740.0" y="2587.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >4,718,592</text>
+<text x="930.0" y="2587.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >66,060,288</text>
+<text x="1120.0" y="2587.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >62.660%</text>
+<line x1="60" y1="2596" x2="1120" y2="2596" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="2615.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >3. Final LayerNorm ln_f</text>
+<text x="470.0" y="2615.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >1</text>
+<text x="740.0" y="2615.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >1,536</text>
+<text x="930.0" y="2615.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >1,536</text>
+<text x="1120.0" y="2615.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >0.001%</text>
+<line x1="60" y1="2624" x2="1120" y2="2624" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="2643.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >4. Output head</text>
+<text x="470.0" y="2643.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >1</text>
+<text x="740.0" y="2643.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >0 (shares tok_emb)</text>
+<text x="930.0" y="2643.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >0</text>
+<text x="1120.0" y="2643.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="400" fill="#1f2328" text-anchor="end" >0%</text>
+<line x1="60" y1="2652" x2="1120" y2="2652" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="2671.0" font-family='-apple-system, "Segoe UI", system-ui, sans-serif' font-size="13" font-weight="700" fill="#1f2328" text-anchor="start" >Total</text>
+<text x="470.0" y="2671.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="700" fill="#1f2328" text-anchor="end" ></text>
+<text x="740.0" y="2671.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="700" fill="#1f2328" text-anchor="end" ></text>
+<text x="930.0" y="2671.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="700" fill="#1f2328" text-anchor="end" >105,426,432</text>
+<text x="1120.0" y="2671.0" font-family='ui-monospace, "SF Mono", Menlo, Consolas, monospace' font-size="13" font-weight="700" fill="#1f2328" text-anchor="end" >100%</text>
+<line x1="60" y1="2680" x2="1120" y2="2680" stroke="#1f2328" stroke-width="1.5"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkYzAzZDA0NS1kMmU3LTRlMWUtYTY3NC0wMDZjNjg3MjU4MmEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEVoliPnY39oRxlU6aIjFLkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphMzFkZjM4ZC0xNDk0LTQxMDYtOTJhYS0yN2U0ZTI0YWNiMWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoLPbdJwzq5WnZdJg3txIoTQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggmFiFJv46XsCLuwSudNOncYhpNErKwwZYANkw1zcTBlCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKItV93cy84n8YidN8JvFzEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCCbmcyXl/u1hnmfg75lVDYX51vy+3nb66aZJBI1v2Pw12RuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAATp+Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRjMDNkMDQ1LWQyZTctNGUxZS1hNjc0LTAwNmM2ODcyNTgyYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZlMDBkY2IwLTE3MDYtNGFmNi04ZGE2LTg1N2IxMTMxYTk0YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCYWIUm/jpewIu7BK5006dxiGk0SsrDBlgA2TDXNxMGUKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggKTiYMpbdGByjrt3J33uHKvii6F9iYmZbX4eIQYGIqdqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggSRjgl1yfCkj6AzQmqWXt34wIbcwKeRvxMsiyw9/K2X50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHqNOshiMGyBTf+YVftGaw1bluU3HMo2TnzQis/NMQT++1TnWrKjidRZg7QetKvy5WzCog0MXrmo+2UGevW4zR8=</c2pa:manifest></metadata></svg>
