@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: 'CAST: Character-Awaiting Small Transformer'
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Antonio
+    family-names: Pelusi
+    email: antoniopelusi2000@gmail.com
+    orcid: 'https://orcid.org/0009-0006-0807-4364'
+repository-code: 'https://github.com/antoniopelusi/cast'
+abstract: >-
+  A small English base model with no identity, built to be cast
+  into a role through fine-tuning.
+  A decoder-only causal language model built from scratch in
+  PyTorch. Conversations are tokenized with a byte-level BPE
+  tokenizer and the network predicts the next token.
+keywords:
+  - language model
+  - transformer
+  - pytorch
+license: Apache-2.0
+version: 1.0.0
+date-released: '2026'
